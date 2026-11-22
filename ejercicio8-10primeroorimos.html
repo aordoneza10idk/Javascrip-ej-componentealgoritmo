@@ -1,0 +1,51 @@
+<script>
+let a=1, b=1, c, num;
+let contador=1, i, divisores;
+let suma=0, cantidad=0, promedio;
+
+while (contador<=10)
+{
+    if (contador<=2)
+    {
+        num=1;
+    }
+    else
+    {
+        c=a+b;
+        num=c;
+        a=b;
+        b=c;
+    }
+
+    document.write("Fibonacci: " + num + "<br>");
+
+    divisores=0;
+    i=1;
+
+    while (i<=num)
+    {
+        if (num % i == 0)
+        {
+            divisores=divisores+1;
+        }
+
+        i=i+1;
+    }
+
+    if (divisores==2)
+    {
+        document.write("Numero primo: " + num + "<br>");
+
+        suma=suma+num;
+        cantidad=cantidad+1;
+    }
+
+    contador=contador+1;
+}
+
+promedio=suma/cantidad;
+
+document.write("<br>La suma es: " + suma + "<br>");
+document.write("La cantidad es: " + cantidad + "<br>");
+document.write("El promedio es: " + promedio);
+</script>

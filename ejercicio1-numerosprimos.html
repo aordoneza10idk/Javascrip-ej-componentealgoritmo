@@ -1,0 +1,29 @@
+ <script> //Inicio Algoritmo
+
+let i=1, divisores=0; //Definir variables
+let n = parseInt(prompt("Ingrese un número:")); 
+
+while(i<=n) { 
+    //Ciclo mientras incio
+//Condicional Si entonces
+if (n % i == 0) {
+    divisores = disvisores + 1;
+}
+
+i = i + 1;
+//Ciclo mientras fin
+}
+//Inicio de la condicional Si entonces, por verdadero
+if ( n > 1  && divisores == 2) {
+
+alert("El número" + n + "es primo");
+}
+//por falso 
+else {
+
+alert("El número" + n + "no es primo");
+}
+
+// fin de la condicional Si entonces
+//Fin algoritmo
+</script> 

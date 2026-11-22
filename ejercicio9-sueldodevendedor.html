@@ -1,0 +1,25 @@
+
+<script>
+let nombre, sueldo, venta1, venta2, venta3;
+let totalVentas, comision, sueldoTotal;
+
+nombre = prompt("Ingrese el nombre del vendedor:");
+sueldo = parseFloat(prompt("Ingrese el sueldo basico:"));
+
+venta1 = parseFloat(prompt("Ingrese la venta 1:"));
+venta2 = parseFloat(prompt("Ingrese la venta 2:"));
+venta3 = parseFloat(prompt("Ingrese la venta 3:"));
+
+totalVentas = venta1 + venta2 + venta3;
+
+comision = totalVentas * 0.10;
+
+sueldoTotal = sueldo + comision;
+
+alert(
+    "Vendedor: " + nombre +
+    "\nTotal de ventas: $" + totalVentas +
+    "\nTotal de comisiones: $" + comision +
+    "\nSueldo total a recibir: $" + sueldoTotal
+);
+</script>

@@ -1,0 +1,16 @@
+<script>
+let  i=1,suma=0,producto=1, par =i*2, impar=0;
+let n = parseInt(prompt("Ingrese un número"));
+
+while (i<= n)
+{
+    par =i*2;
+    impar =(i*2) - 1;
+    suma = suma + par;
+    producto = producto*impar;
+    i = i + 1;
+}
+document.write("La suma de los pares es  " + suma + "<br>" );
+
+document.write("  El producto de los impares es  " + producto + "<br>" );
+    </script>

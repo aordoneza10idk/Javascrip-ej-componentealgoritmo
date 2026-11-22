@@ -1,0 +1,15 @@
+<script>
+    let i=1, factorial=1;// definir variables
+    let n = parseInt(prompt( "Ingrese un número")); //Ingreso y lectura de un número
+
+    if (n>0)// condiconal Si, inicio
+{
+    do { // Ciclo Repetir, inicio
+        factorial = factorial * i;
+        i=i+1;
+    } 
+while (i<=n); //repetir fin
+
+}    // fin si
+document.write("El factorial es " + factorial); // Salida por pantalla
+</script>
