@@ -1,15 +1,43 @@
 <script>
-let A = parseInt(prompt("Ingrese el valor de A:"));
-let B = parseInt(prompt("Ingrese el valor de B:"));
-let P = 0;
-let i = 1;
 
-while (i <= B)
- {
-    P = P + A;
-    i= i + 1;
+
+// Declarar las variables
+let a, b, p, m, s, i;
+
+// Inicializar las variables
+i = 0;
+p = 1;
+s = 0;
+m = 0;
+
+// Solicitar el primer número
+a = parseInt(prompt("Ingrese el primer número:"));
+
+// Solicitar el segundo número
+b = parseInt(prompt("Ingrese el segundo número:"));
+
+// Validar que el segundo número sea positivo
+while (isNaN(b) || b <= 0) {
+    b = parseInt(prompt("Ingrese un segundo número mayor que cero:"));
 }
 
-alert("PRODUCTO: " + P + "\nSUMA: " + P);
+// Calcular la potencia de a elevado a b
+do {
+    p = p * a;
+    i = i + 1;
+} while (i < b);
+
+// Realizar la multiplicación mediante sumas sucesivas
+do {
+    m = m + a;
+    s = s + 1;
+} while (s < b);
+
+// Mostrar los resultados
+alert(
+    "La multiplicación de " + a + " y " + b + " es: " + m +
+    "\nEl resultado de " + a + " elevado a " + b + " es: " + p
+);
+
 
 </script>

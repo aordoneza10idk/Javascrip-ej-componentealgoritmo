@@ -1,0 +1,37 @@
+<script>
+
+
+// Declarar las variables
+let a, b, p, m, s, i;
+
+// Inicializar los contadores y acumuladores
+i = 0;
+p = 1;
+s = 0;
+m = 0;
+
+// Solicitar el primer número
+a = parseInt(prompt("Ingrese el primer número"));
+
+// Solicitar el segundo número
+b = parseInt(prompt("Ingrese el segundo número"));
+
+// Realizar la multiplicación mediante sumas sucesivas
+do {
+    m = m + a; // Sumar a al resultado anterior
+    s = s + 1; // Aumentar el contador de sumas
+} while (s < b);
+
+// Calcular la potencia mediante multiplicaciones sucesivas
+do {
+    p = p * a; // Multiplicar el resultado por a
+    i = i + 1; // Aumentar el contador
+} while (i < b);
+
+// Mostrar los resultados
+alert(
+    "La multiplicación de " + a + " y " + b + " es: " + m +
+    "\nEl resultado de " + a + " elevado a " + b + " es: " + p
+);
+
+</script>

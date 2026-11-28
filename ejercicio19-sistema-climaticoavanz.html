@@ -1,0 +1,86 @@
+<script>
+    
+// Declarar las variables 
+let n, i, temp;
+
+// Inicializar los contadores en cero
+let congelante = 0;
+let frio = 0;
+let templado = 0;
+let caluroso = 0;
+let peligroso = 0;
+let extremos = 0;
+
+// Inicializar el acumulador y el promedio
+let suma = 0;
+let promedio;
+
+// Solicitar N y validar que sea mayor que cero
+do {
+    n = parseInt(prompt("Ingrese N:"));
+} while (isNaN(n) || n <= 0);
+
+// Repetir el ingreso de temperaturas N veces
+for (i = 1; i <= n; i++) {
+
+    // Solicitar una temperatura al usuario
+    temp = parseFloat(prompt("Ingrese temperatura:"));
+
+    // Verificar si la temperatura es menor que cero
+    if (temp < 0) {
+        congelante++; // Contar temperaturas congelantes
+        extremos++;   // Contar temperaturas extremas
+        alert("Congelante");
+
+    // Verificar si la temperatura está entre 0 y 15
+    } else if (temp <= 15) {
+        frio++; // Contar temperaturas frías
+        alert("Frio");
+
+    // Verificar si la temperatura está entre 16 y 30
+    } else if (temp <= 30) {
+        templado++; // Contar temperaturas templadas
+        alert("Templado");
+
+    // Verificar si la temperatura está entre 31 y 40
+    } else if (temp <= 40) {
+        caluroso++; // Contar temperaturas calurosas
+        alert("Caluroso");
+
+    // Si no cumple las condiciones anteriores, supera los 40
+    } else {
+        peligroso++; // Contar temperaturas peligrosas
+        extremos++;  // Contar temperaturas extremas
+        alert("Peligroso");
+    }
+
+    // Sumar la temperatura ingresada al acumulador
+    suma = suma + temp;
+}
+
+// Calcular el promedio de todas las temperaturas
+promedio = suma / n;
+
+// Mostrar la cantidad de temperaturas por categoría
+alert(
+    "Congelante: " + congelante +
+    "\nFrio: " + frio +
+    "\nTemplado: " + templado +
+    "\nCaluroso: " + caluroso +
+    "\nPeligroso: " + peligroso +
+    "\nTemperaturas extremas: " + extremos +
+    "\nPromedio: " + promedio.toFixed(2)
+);
+
+// Comprobar si el promedio está fuera del rango templado
+if (promedio < 16 || promedio > 30) {
+
+    // Mostrar mensaje si es menor que 16 o mayor que 30
+    alert("Fuera del rango templado");
+
+} else {
+
+    // Mostrar mensaje si está entre 16 y 30
+    alert("Dentro del rango templado");
+}
+</script>

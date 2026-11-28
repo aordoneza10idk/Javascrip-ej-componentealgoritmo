@@ -1,0 +1,98 @@
+<script>
+    
+// Declaramos las variables que vamos a utilizar
+let n, edad, i, menores, adultos;
+let porcentaje;
+
+// Inicializamos los contadores en cero
+// Estas variables permitirán contar menores y adultos
+menores = 0;
+adultos = 0;
+
+// Solicitamos al usuario la cantidad de edades que desea ingresar
+// Utilizamos DO WHILE para repetir la pregunta hasta que el dato sea válido
+do {
+    n = parseInt(prompt("Ingrese la cantidad de edades:"));
+
+    // Validamos que el dato ingresado sea un número y mayor que cero
+} while (isNaN(n) || n <= 0);
+
+// Utilizamos FOR para repetir el proceso según la cantidad de edades ingresadas
+// La variable i comienza en 1 y aumenta hasta llegar a n
+for (i = 1; i <= n; i++) {
+
+    // Solicitamos la edad de cada persona
+    // Utilizamos DO WHILE para validar que la edad esté entre 1 y 120
+    do {
+        edad = parseInt(prompt("Ingrese una edad (1-120):"));
+
+        // Si la edad no es válida, volvemos a solicitarla
+    } while (isNaN(edad) || edad < 1 || edad > 120);
+
+    // Comenzamos a clasificar las edades utilizando condicionales IF
+
+    // Si la edad es menor que 12, se clasifica como niño
+    if (edad < 12) {
+
+        alert("Niño");
+
+        // Aumentamos en uno el contador de menores
+        menores = menores + 1;
+
+    // Si la edad es de 12 a 17 años, se clasifica como adolescente
+    } else if (edad <= 17) {
+
+        alert("Adolescente");
+
+        // Aumentamos en uno el contador de menores
+        menores = menores + 1;
+
+    // Si la edad es de 18 a 59 años, se clasifica como adulto
+    } else if (edad <= 59) {
+
+        alert("Adulto");
+
+        // Aumentamos en uno el contador de adultos
+        adultos = adultos + 1;
+
+    // Si ninguna condición anterior se cumple, es adulto mayor
+    } else {
+
+        alert("Adulto Mayor");
+    }
+
+    // Verificamos si la edad ingresada es mayor que 100 años
+    if (edad > 100) {
+
+        // Mostramos un mensaje de advertencia
+        alert("Edad fuera de rango común");
+    }
+}
+
+// Calculamos el porcentaje de adultos
+// Dividimos la cantidad de adultos para el total de edades
+// Multiplicamos por 100 para obtener el porcentaje
+porcentaje = adultos / n * 100;
+
+// Mostramos el porcentaje de adultos
+// toFixed(2) permite mostrar solamente dos decimales
+alert("Porcentaje de adultos: " + porcentaje.toFixed(2) + "%");
+
+// Comparamos la cantidad de menores y adultos mediante condicionales IF
+
+// Si hay más menores que adultos, mostramos este mensaje
+if (menores > adultos) {
+
+    alert("Hay más menores que adultos");
+
+// Si hay más adultos que menores, mostramos este mensaje
+} else if (menores < adultos) {
+
+    alert("Hay menos menores que adultos");
+
+// Si las cantidades son iguales, mostramos este mensaje
+} else {
+
+    alert("Hay igual cantidad");
+}
+    </script>

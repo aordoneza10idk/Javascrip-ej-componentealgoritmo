@@ -1,0 +1,52 @@
+<script> 
+    
+
+// Declarar las variables
+let n, m, mn;
+let s;
+
+// Solicitar el primer número
+n = parseFloat(prompt("Ingrese un número:"));
+
+// Inicializar el máximo y el mínimo con el primer número
+m = n;
+mn = n;
+
+// Repetir el proceso hasta que el usuario escriba S
+do {
+    // Solicitar otro número o la opción de salir
+    s = prompt("Ingrese otro número o escriba S para salir:");
+
+    // Comprobar si el usuario desea salir
+    if (s !== null && s.toLowerCase() !== "s") {
+
+        // Convertir el dato ingresado a número
+        n = parseFloat(s);
+
+        // Verificar que el dato ingresado sea válido
+        if (!isNaN(n)) {
+
+            // Comparar el número ingresado con el máximo
+            if (n > m) {
+                m = n;
+            }
+
+            // Comparar el número ingresado con el mínimo
+            if (n < mn) {
+                mn = n;
+            }
+
+        } else {
+            // Mostrar un mensaje si el dato no es válido
+            alert("Ingrese un número válido.");
+        }
+    }
+
+// Finalizar cuando el usuario escriba S
+} while (s !== null && s.toLowerCase() !== "s");
+
+// Mostrar el número máximo y el mínimo
+document.write("El número máximo es: " + m + "<br>");
+document.write("El número mínimo es: " + mn);
+
+</script> 

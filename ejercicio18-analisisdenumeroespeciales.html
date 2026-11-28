@@ -1,0 +1,51 @@
+<script>
+// Declarar variables
+let n, num, i;
+let pares = 0;
+let negativos = 0;
+let impares = 0;
+let especiales = 0;
+
+// Solicitar N hasta que sea mayor que cero
+do {
+    n = parseInt(prompt("Ingrese N:"));
+} while (isNaN(n) || n <= 0);
+
+// Repetir el proceso N veces
+for (i = 1; i <= n; i++) {
+
+    // Solicitar un número diferente de cero
+    do {
+        num = parseInt(prompt("Ingrese numero:"));
+    } while (isNaN(num) || num === 0);
+
+    // Sumar números positivos y pares
+    if (num > 0 && num % 2 === 0) {
+        pares = pares + num;
+    }
+
+    // Sumar números negativos divisibles para 3
+    if (num < 0 && num % 3 === 0) {
+        negativos = negativos + num;
+    }
+
+    // Contar números impares divisibles para 5
+    if (num % 2 !== 0 && num % 5 === 0) {
+        impares = impares + 1;
+    }
+
+    // Identificar números especiales
+    if (num % 3 === 0 && num % 5 === 0) {
+        alert("Numero especial: " + num);
+        especiales = especiales + 1;
+    }
+}
+
+// Mostrar resultados finales
+alert(
+    "Suma de positivos pares: " + pares +
+    "\nSuma de negativos múltiplos de 3: " + negativos +
+    "\nCantidad de impares múltiplos de 5: " + impares +
+    "\nCantidad de números especiales: " + especiales
+);
+</script>

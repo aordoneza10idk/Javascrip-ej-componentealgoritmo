@@ -1,0 +1,79 @@
+><script>
+
+// Declarar las variables
+let n, i, suma, contador;
+let opcion;
+
+// Mostrar el menú de opciones
+opcion = prompt(
+    "Seleccione una opción:\n" +
+    "A. Comprobar si un número es perfecto\n" +
+    "B. Mostrar los 4 primeros números perfectos"
+);
+
+// Convertir la opción a mayúscula
+opcion = opcion.trim().toUpperCase();
+
+// Comprobar la opción A
+if (opcion === "A") {
+
+    // Solicitar un número
+    n = parseInt(prompt("Ingrese un número:"));
+
+    // Inicializar la suma
+    suma = 0;
+
+    // Buscar los divisores propios
+    for (i = 1; i < n; i++) {
+        if (n % i === 0) {
+            suma = suma + i;
+        }
+    }
+
+    // Determinar si es perfecto
+    if (!isNaN(n) && n > 0 && suma === n) {
+        alert(n + " es un número perfecto");
+    } else {
+        alert(n + " no es un número perfecto");
+    }
+
+// Comprobar la opción B
+} else if (opcion === "B") {
+
+    // Inicializar las variables
+    n = 2;
+    contador = 0;
+    let resultados = "";
+
+    // Buscar los cuatro primeros números perfectos
+    while (contador < 4) {
+
+        // Reiniciar la suma
+        suma = 0;
+
+        // Buscar los divisores del número
+        for (i = 1; i < n; i++) {
+            if (n % i === 0) {
+                suma = suma + i;
+            }
+        }
+
+        // Comprobar si es perfecto
+        if (suma === n) {
+            resultados = resultados + n + "\n";
+            contador++;
+        }
+
+        // Pasar al siguiente número
+        n++;
+    }
+
+    // Mostrar los cuatro resultados
+    alert("Los 4 primeros números perfectos son:\n" + resultados);
+
+// Mostrar mensaje si la opción es incorrecta
+} else {
+    alert("Opción incorrecta. Digite A o B.");
+}
+
+</script>

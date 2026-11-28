@@ -1,0 +1,94 @@
+<script>
+
+// Declaramos las variables
+let n, nota, i, aprobados, reprobados;
+let suma, sumaA, sumaR, mayor, menor;
+let porcentaje;
+
+// Inicializamos los acumuladores y contadores
+suma = 0;
+sumaA = 0;
+sumaR = 0;
+aprobados = 0;
+reprobados = 0;
+
+// Solicitamos la cantidad de notas
+// Repetimos hasta que N sea mayor que cero
+do {
+    n = parseInt(prompt("Ingrese N:"));
+} while (isNaN(n) || n <= 0);
+
+// Recorremos la cantidad de notas ingresadas
+for (i = 1; i <= n; i++) {
+
+    // Solicitamos una nota y validamos que esté entre 0 y 20
+    do {
+        nota = parseFloat(prompt("Ingrese nota (0-20):"));
+    } while (isNaN(nota) || nota < 0 || nota > 20);
+
+    // Si es la primera nota, inicializamos mayor y menor
+    if (i === 1) {
+        mayor = nota;
+        menor = nota;
+
+    } else {
+
+        // Comprobamos si la nota es mayor
+        if (nota > mayor) {
+            mayor = nota;
+        }
+
+        // Comprobamos si la nota es menor
+        if (nota < menor) {
+            menor = nota;
+        }
+    }
+
+    // Acumulamos todas las notas
+    suma = suma + nota;
+
+    // Comprobamos si el estudiante aprobó
+    if (nota >= 14) {
+
+        aprobados = aprobados + 1;
+        sumaA = sumaA + nota;
+
+    } else {
+
+        // Si es menor que 14, está reprobado
+        reprobados = reprobados + 1;
+        sumaR = sumaR + nota;
+    }
+}
+
+// Mostramos el promedio general
+alert("Promedio general: " + (suma / n).toFixed(2));
+
+// Calculamos el promedio de aprobados
+if (aprobados > 0) {
+    alert("Promedio aprobados: " + (sumaA / aprobados).toFixed(2));
+} else {
+    alert("No hay aprobados");
+}
+
+// Calculamos el promedio de reprobados
+if (reprobados > 0) {
+    alert("Promedio reprobados: " + (sumaR / reprobados).toFixed(2));
+} else {
+    alert("No hay reprobados");
+}
+
+// Mostramos la nota mayor y menor
+alert("Mayor: " + mayor + "\nMenor: " + menor);
+
+// Calculamos el porcentaje de aprobados
+porcentaje = aprobados * 100 / n;
+
+// Evaluamos el rendimiento del grupo
+if (porcentaje > 70) {
+    alert("Excelente rendimiento");
+} else {
+    alert("Debe mejorar");
+}
+
+</script>

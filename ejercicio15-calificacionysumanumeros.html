@@ -1,0 +1,65 @@
+<script>
+
+// Declarar las variables
+let n, num, i;
+let sumaPositivos = 0;
+let sumaNegativos = 0;
+let multiplos = 0;
+let positivos = 0;
+let negativos = 0;
+
+// Solicitar la cantidad de números y validar que sea mayor a 0
+do {
+    n = parseInt(prompt("Ingrese la cantidad de números:"));
+} while (isNaN(n) || n <= 0);
+
+// Inicializar el contador
+i = 1;
+
+// Repetir hasta ingresar los N números
+while (i <= n) {
+
+    // Solicitar un número entero
+    num = parseInt(prompt("Ingrese el número " + i + ":"));
+
+    // Contar positivos y negativos
+    if (num > 0) {
+        positivos++;
+
+        // Condición compuesta: positivo Y par
+        if (num % 2 === 0) {
+            sumaPositivos = sumaPositivos + num;
+        }
+
+    } else if (num < 0) {
+        negativos++;
+
+        // Condición compuesta: negativo Y impar
+        if (num % 2 !== 0) {
+            sumaNegativos = sumaNegativos + num;
+        }
+    }
+
+    // Contar múltiplos de 3 O de 5
+    if (num % 3 === 0 || num % 5 === 0) {
+        multiplos++;
+    }
+
+    // Aumentar el contador
+    i++;
+}
+
+// Mostrar los resultados
+alert("Suma de positivos pares: " + sumaPositivos +
+      "\nSuma de negativos impares: " + sumaNegativos +
+      "\nCantidad de múltiplos de 3 o 5: " + multiplos);
+
+// Comparar la cantidad de positivos y negativos
+if (positivos > negativos) {
+    alert("Hay más números positivos.");
+} else if (positivos < negativos) {
+    alert("Hay más números negativos.");
+} else {
+    alert("Hay igual cantidad de positivos y negativos.");
+}
+</script>
